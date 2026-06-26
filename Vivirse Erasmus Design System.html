@@ -1,0 +1,1310 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Vivirse Erasmus · Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="tokens.css" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-family);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    color: var(--vivirse-black);
+    background: var(--vivirse-white);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ---------- Layout ---------- */
+  .app { display: grid; grid-template-columns: 280px minmax(0, 1fr); min-height: 100vh; }
+
+  /* Sidebar */
+  aside {
+    position: sticky; top: 0; align-self: start;
+    height: 100vh; overflow-y: auto;
+    background: var(--vivirse-white);
+    border-right: 1px solid #00000010;
+    padding: 32px 28px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 40px;
+  }
+  .brand-mark {
+    width: 40px; height: 40px; border-radius: 12px;
+    background: var(--gradient-erasmus);
+    box-shadow: var(--shadow-button-normal);
+  }
+  .brand-name {
+    font-weight: 700; font-size: 22px; letter-spacing: -0.3px;
+    line-height: 1;
+  }
+  .brand-sub {
+    font-size: 12px; color: var(--vivirse-300); line-height: 1;
+    margin-top: 5px; letter-spacing: 0.4px; text-transform: uppercase;
+    font-weight: 500;
+  }
+  nav { display: flex; flex-direction: column; gap: 2px; }
+  nav .group {
+    font-size: 11px; font-weight: 700; letter-spacing: 1.4px;
+    text-transform: uppercase; color: var(--vivirse-300);
+    padding: 16px 12px 6px;
+  }
+  nav a {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 12px; border-radius: 8px;
+    font-size: 15px; color: var(--vivirse-500);
+    text-decoration: none; line-height: 1.2;
+  }
+  nav a:hover { background: #00000008; color: var(--vivirse-black); }
+  nav a.active { background: var(--erasmus-primary); color: var(--vivirse-white); font-weight: 500; }
+  nav a .hash { opacity: 0.35; font-size: 12px; font-family: "Ubuntu Mono", monospace; }
+
+  /* Main */
+  main { padding: 56px 64px 120px; max-width: 1280px; }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    padding: 48px 48px 52px;
+    border-radius: 28px;
+    background: var(--erasmus-primary);
+    color: var(--vivirse-white);
+    overflow: hidden;
+    margin-bottom: 80px;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background: var(--gradient-erasmus);
+    opacity: 0.25; pointer-events: none;
+    mix-blend-mode: screen;
+  }
+  .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 320px; gap: 48px; align-items: end; }
+  .hero h1 {
+    font-size: var(--fs-h1-h2-hero); line-height: var(--lh-h1-h2-hero);
+    font-weight: 700; letter-spacing: -1.5px;
+    margin: 0 0 20px;
+  }
+  .hero p {
+    margin: 0; font-size: var(--fs-body); line-height: var(--lh-body);
+    color: #ffffffd9; max-width: 48ch;
+  }
+  .hero-meta {
+    display: grid; gap: 20px;
+    padding: 20px 24px; border-radius: 16px;
+    background: #ffffff14; backdrop-filter: blur(4px);
+  }
+  .hero-meta .row { display: flex; justify-content: space-between; gap: 16px; font-size: 15px; }
+  .hero-meta .row dt { color: #ffffff80; white-space: nowrap; }
+  .hero-meta .row dd { margin: 0; font-weight: 500; font-family: "Ubuntu Mono", monospace; white-space: nowrap; }
+
+  /* Section */
+  section { margin-bottom: 96px; scroll-margin-top: 32px; }
+  .section-head {
+    display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 32px;
+    padding-bottom: 20px; margin-bottom: 32px;
+    border-bottom: 1px solid #00000012;
+  }
+  .section-head .eyebrow {
+    font-size: 12px; font-weight: 700; letter-spacing: 1.6px;
+    text-transform: uppercase; color: var(--vivirse-300);
+    margin: 0 0 10px;
+  }
+  .section-head h2 {
+    font-size: var(--fs-h3); line-height: var(--lh-h3);
+    font-weight: 700; margin: 0; letter-spacing: -0.5px;
+  }
+  .section-head > p {
+    margin: 0; max-width: 42ch; font-size: 16px; line-height: 1.55;
+    color: var(--vivirse-300); text-align: right;
+  }
+  .subhead {
+    font-size: 13px; font-weight: 700; letter-spacing: 1.4px;
+    text-transform: uppercase; color: var(--vivirse-300);
+    margin: 40px 0 16px;
+  }
+
+  /* Brand / Logos */
+  .brand-master {
+    display: grid; grid-template-columns: 380px 1fr; gap: 48px;
+    align-items: center;
+    padding: 48px 40px; border-radius: 24px;
+    background: #fafafa; border: 1px solid #00000010;
+    margin-bottom: 32px;
+  }
+  .brand-master-logo {
+    aspect-ratio: 16 / 9;
+    background: var(--vivirse-white); border-radius: 20px;
+    display: grid; place-content: center;
+    box-shadow: var(--shadow-card-normal);
+    padding: 32px;
+  }
+  .brand-master-logo img { width: 100%; max-width: 280px; height: auto; display: block; }
+  .brand-master-info h3 { margin: 0 0 12px; font-size: 28px; font-weight: 700; letter-spacing: -0.5px; }
+  .brand-master-info p { margin: 0 0 24px; font-size: 16px; line-height: 1.55; color: var(--vivirse-300); max-width: 56ch; }
+  .brand-rules { display: grid; gap: 10px; }
+  .brand-rules > div {
+    display: grid; grid-template-columns: 160px 1fr; gap: 20px;
+    padding: 10px 0;
+    border-top: 1px solid #00000012;
+    font-family: "Ubuntu Mono", monospace; font-size: 13px;
+  }
+  .brand-rules .k { color: var(--vivirse-300); text-transform: uppercase; letter-spacing: 1.2px; font-size: 11px; font-weight: 700; align-self: center; }
+  .brand-rules .v { color: var(--vivirse-black); }
+
+  .iso-grid {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px;
+    margin-bottom: 40px;
+  }
+  .iso {
+    margin: 0; padding: 24px 16px 18px;
+    background: var(--vivirse-white); border-radius: 16px;
+    border: 1px solid #00000010;
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+    transition: box-shadow 0.2s ease;
+  }
+  .iso:hover { box-shadow: var(--shadow-card-normal); }
+  .iso img { width: 80px; height: 80px; display: block; }
+  .iso-ghost {
+    width: 80px; height: 80px; border-radius: 50%;
+    display: grid; place-content: center;
+    color: #000; font-weight: 700; font-size: 36px;
+    opacity: 0.5;
+    font-family: var(--font-family);
+  }
+  .iso-placeholder { background: #fafafa; border-style: dashed; }
+  .iso figcaption { text-align: center; }
+  .iso figcaption strong { display: block; font-size: 15px; font-weight: 700; }
+  .iso figcaption span { display: block; font-family: "Ubuntu Mono", monospace; font-size: 11px; color: var(--vivirse-300); margin-top: 3px; }
+
+  .wordmark-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+    margin-bottom: 40px;
+  }
+  .wordmark {
+    margin: 0; padding: 28px 32px 20px;
+    background: var(--vivirse-white); border-radius: 16px;
+    border: 1px solid #00000010;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 18px;
+    min-height: 120px; justify-content: space-between;
+  }
+  .wordmark img { width: 100%; max-width: 340px; height: auto; display: block; }
+  .wordmark figcaption {
+    font-family: "Ubuntu Mono", monospace; font-size: 12px;
+    color: var(--vivirse-300); letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+
+  .lockups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .lockup {
+    border-radius: 20px; padding: 48px 24px 20px;
+    display: flex; flex-direction: column; align-items: center; gap: 28px;
+    min-height: 220px; justify-content: space-between;
+  }
+  .lockup img { max-width: 180px; width: 100%; height: auto; display: block; }
+  .lockup-tag { font-family: "Ubuntu Mono", monospace; font-size: 12px; letter-spacing: 0.3px; white-space: nowrap; }
+  .lockup-light { background: var(--vivirse-white); border: 1px solid #00000012; }
+  .lockup-light .lockup-tag { color: var(--vivirse-300); }
+  .lockup-dark { background: var(--vivirse-black); }
+  .lockup-dark .lockup-tag { color: #ffffff80; }
+  .lockup-dark img { filter: invert(1); }
+  .lockup-gradient { background: var(--gradient-erasmus); }
+  .lockup-gradient .lockup-tag { color: #ffffffd9; background: #00000033; padding: 4px 10px; border-radius: 999px; }
+
+  /* Color */
+  .palette { display: grid; grid-template-columns: 180px repeat(7, 1fr); gap: 4px; }
+  .palette-label {
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 16px 4px;
+  }
+  .palette-label .n { font-size: 22px; font-weight: 700; letter-spacing: -0.3px; text-transform: capitalize; }
+  .palette-label .d { font-size: 13px; color: var(--vivirse-300); line-height: 1.4; margin-top: 6px; }
+  .swatch {
+    position: relative; aspect-ratio: 1 / 1.1; border-radius: 12px;
+    padding: 14px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    font-family: "Ubuntu Mono", monospace;
+    font-size: 12px; line-height: 1.3;
+    overflow: hidden;
+    border: 1px solid #00000008;
+  }
+  .swatch .step { font-weight: 700; font-size: 14px; font-family: var(--font-family); }
+  .swatch .hex { opacity: 0.85; }
+  .swatch.empty { background: transparent; border: 1px dashed #00000015; }
+  .swatch.empty::before {
+    content: "—"; position: absolute; inset: 0;
+    display: grid; place-items: center;
+    color: #00000025; font-size: 20px;
+  }
+  .on-dark { color: var(--vivirse-white); }
+  .on-light { color: var(--vivirse-black); }
+
+  .mono-row { display: grid; grid-template-columns: 180px 1fr 1fr; gap: 4px; margin-bottom: 32px; }
+  .mono-row .swatch { aspect-ratio: unset; min-height: 150px; }
+
+  .accents { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .accents .swatch { aspect-ratio: 1.8 / 1; }
+  .accents .swatch .name { font-family: var(--font-family); font-weight: 700; font-size: 16px; text-transform: capitalize; }
+
+  /* Gradients */
+  .grad-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; }
+  .grad-card {
+    border-radius: 16px; overflow: hidden;
+    box-shadow: var(--shadow-card-normal);
+    display: flex; flex-direction: column;
+    background: var(--vivirse-white);
+  }
+  .grad-preview { aspect-ratio: 16 / 7; }
+  .grad-card.compact .grad-preview { aspect-ratio: 4 / 3; }
+  .grad-card .grad-body { padding: 16px 20px 18px; }
+  .grad-card .grad-name { font-weight: 700; font-size: 16px; letter-spacing: -0.2px; }
+  .grad-card .grad-meta { font-size: 12px; font-family: "Ubuntu Mono", monospace; color: var(--vivirse-300); margin-top: 6px; }
+  .grad-button { background: var(--gradient-button); }
+  .grad-erasmus { background: var(--gradient-erasmus); }
+  .grad-erasmus-soft { background: var(--gradient-erasmus-soft); }
+
+  /* Typography */
+  .type-table {
+    display: grid; grid-template-columns: 120px 1fr 180px;
+    row-gap: 28px; column-gap: 32px; align-items: baseline;
+  }
+  .type-tag {
+    font-family: "Ubuntu Mono", monospace; font-size: 13px;
+    color: var(--vivirse-300);
+    padding-top: 10px;
+  }
+  .type-specimen { font-family: var(--font-family); color: var(--vivirse-black); }
+  .type-meta {
+    font-family: "Ubuntu Mono", monospace; font-size: 12px; line-height: 1.6;
+    color: var(--vivirse-300); padding-top: 10px;
+  }
+  .t-h1hero { font-size: var(--fs-h1-hero); line-height: 1; font-weight: 700; letter-spacing: -1.5px; }
+  .t-h1h2 { font-size: var(--fs-h1-h2-hero); line-height: 1.1; font-weight: 700; letter-spacing: -1.5px; }
+  .t-h2 { font-size: var(--fs-h2); line-height: 1.15; font-weight: 700; letter-spacing: -1px; }
+  .t-h3 { font-size: var(--fs-h3); line-height: 1.2; font-weight: 700; }
+  .t-h4 { font-size: var(--fs-h4); line-height: 1.2; font-weight: 700; letter-spacing: -1px; }
+  .t-h5 { font-size: var(--fs-h5); line-height: 1.25; font-weight: 500; }
+  .t-h6 { font-size: var(--fs-h6); line-height: 1.3; font-weight: 700; }
+  .t-quote { font-size: var(--fs-quote-intro); line-height: 1.4; font-weight: 500; }
+  .t-body { font-size: var(--fs-body); line-height: 1.5; font-weight: 400; }
+  .t-header { font-size: var(--fs-header); line-height: 1.3; font-weight: 400; }
+  .t-footerh3 { font-size: var(--fs-footer-h3); line-height: 1.25; font-weight: 700; }
+  .t-footer { font-size: var(--fs-footer); line-height: 1.45; font-weight: 400; }
+  .t-form { font-size: var(--fs-form-text); line-height: 1; font-weight: 400; }
+  .t-anno { font-size: var(--fs-anotation); line-height: 1.5; font-weight: 400; }
+
+  .device-tabs {
+    display: inline-flex; gap: 4px; margin-bottom: 24px;
+    padding: 4px; background: #00000008; border-radius: 12px;
+  }
+  .device-tabs button {
+    appearance: none; border: 0; background: transparent;
+    font-family: var(--font-family); font-size: 14px; font-weight: 500;
+    padding: 8px 16px; border-radius: 8px;
+    color: var(--vivirse-300); cursor: pointer;
+  }
+  .device-tabs button.active {
+    background: var(--vivirse-white); color: var(--vivirse-black);
+    box-shadow: 0 1px 2px #0000001a;
+  }
+
+  /* Shadows */
+  .fx-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .fx {
+    aspect-ratio: 1.4 / 1; border-radius: 20px;
+    background: var(--vivirse-white);
+    display: grid; place-content: center; gap: 8px;
+    text-align: center; padding: 24px;
+  }
+  .fx .t { font-weight: 700; font-size: 17px; }
+  .fx .s { font-family: "Ubuntu Mono", monospace; font-size: 12px; color: var(--vivirse-300); }
+  .fx-bg { background: #f3f3f3; border-radius: 28px; padding: 40px; }
+
+  /* Grid system */
+  .grid-card {
+    background: var(--vivirse-white); padding: 24px 28px 28px;
+    border-radius: 16px; box-shadow: var(--shadow-card-normal);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .grid-card .gtitle { display: flex; align-items: baseline; justify-content: space-between; }
+  .grid-card .gname { font-weight: 700; font-size: 18px; }
+  .grid-card .gbp { font-family: "Ubuntu Mono", monospace; font-size: 12px; color: var(--vivirse-300); }
+  .grid-viz { display: flex; gap: 4px; height: 80px; }
+  .grid-viz .col { flex: 1; background: var(--erasmus-accent); opacity: 0.22; border-radius: 4px; }
+  .grid-viz .col:nth-child(2n) { opacity: 0.35; }
+  .grid-specs { display: flex; gap: 18px; font-size: 13px; color: var(--vivirse-300); font-family: "Ubuntu Mono", monospace; flex-wrap: wrap; }
+  .grid-specs strong { color: var(--vivirse-black); font-weight: 500; }
+  .grid-stack { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+  /* Feedback */
+  .feedback-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .alert { border-radius: 14px; padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start; }
+  .alert .dot { width: 12px; height: 12px; border-radius: 50%; margin-top: 7px; flex-shrink: 0; }
+  .alert .txt strong { display: block; font-weight: 700; font-size: 16px; margin-bottom: 2px; }
+  .alert .txt span { font-size: 14px; color: var(--vivirse-300); }
+  .alert-success { background: var(--feedback-success-100); }
+  .alert-success .dot { background: var(--feedback-success-500); }
+  .alert-success .txt strong { color: var(--feedback-success-500); }
+  .alert-warning { background: var(--feedback-warning-100); }
+  .alert-warning .dot { background: var(--feedback-warning-500); }
+  .alert-warning .txt strong { color: #a56a00; }
+  .alert-error { background: var(--feedback-error-100); }
+  .alert-error .dot { background: var(--feedback-error-500); }
+  .alert-error .txt strong { color: var(--feedback-error-500); }
+
+  /* Components */
+  .comp-row { display: grid; grid-template-columns: 200px 1fr; gap: 32px; align-items: start; margin-bottom: 36px; }
+  .comp-label { font-family: "Ubuntu Mono", monospace; font-size: 13px; color: var(--vivirse-300); padding-top: 10px; }
+  .comp-label strong { display: block; font-family: var(--font-family); font-weight: 700; font-size: 16px; color: var(--vivirse-black); margin-bottom: 4px; }
+  .comp-demo { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+  /* Button tokens */
+  .btn {
+    font-family: var(--font-family); font-weight: 500;
+    border: 0; cursor: pointer;
+    padding: 14px 28px; border-radius: 999px;
+    font-size: 16px; line-height: 1;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .btn-primary {
+    background: var(--vivirse-black); color: var(--vivirse-white);
+    box-shadow: var(--shadow-button-normal);
+  }
+  .btn-primary:hover { box-shadow: var(--shadow-button-hover); transform: translateY(-1px); }
+  .btn-primary:active { box-shadow: var(--shadow-pressed); transform: translateY(0); }
+  .btn-erasmus {
+    background: var(--erasmus-accent); color: var(--vivirse-white);
+    box-shadow: var(--shadow-button-normal);
+  }
+  .btn-erasmus:hover { box-shadow: var(--shadow-button-hover); transform: translateY(-1px); background: var(--erasmus-600); }
+  .btn-gradient {
+    background: var(--gradient-erasmus); color: var(--vivirse-white);
+    box-shadow: var(--shadow-button-normal);
+  }
+  .btn-gradient:hover { box-shadow: var(--shadow-button-hover); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: var(--vivirse-black);
+    border: 1.5px solid var(--vivirse-black);
+  }
+  .btn-outline:hover { background: var(--vivirse-black); color: var(--vivirse-white); }
+  .btn-ghost { background: transparent; color: var(--vivirse-black); }
+  .btn-ghost:hover { background: #00000008; }
+  .btn-sm { padding: 10px 20px; font-size: 14px; }
+  .btn-lg { padding: 18px 36px; font-size: 18px; }
+
+  /* Badges */
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 12px; border-radius: 999px;
+    font-size: 13px; font-weight: 500; line-height: 1;
+  }
+  .badge .dot { width: 6px; height: 6px; border-radius: 50%; }
+  .badge-erasmus { background: var(--erasmus-100); color: var(--erasmus-900); }
+  .badge-erasmus .dot { background: var(--erasmus-accent); }
+  .badge-erasmus-dark { background: var(--erasmus-700); color: var(--vivirse-white); }
+  .badge-erasmus-dark .dot { background: var(--erasmus-300); }
+
+  /* Form */
+  .form-field { display: flex; flex-direction: column; gap: 6px; min-width: 260px; }
+  .form-field label { font-size: 13px; color: var(--vivirse-300); font-weight: 500; }
+  .input {
+    font-family: var(--font-family); font-size: var(--fs-form-text);
+    padding: 14px 16px; border-radius: 12px;
+    border: 1.5px solid #00000018;
+    background: var(--vivirse-white);
+    outline: none;
+  }
+  .input:focus { border-color: var(--erasmus-accent); }
+  .input.error { border-color: var(--feedback-error-500); }
+
+  /* Card demo */
+  .demo-card {
+    background: var(--vivirse-white); border-radius: 20px;
+    box-shadow: var(--shadow-card-normal);
+    padding: 24px; display: flex; flex-direction: column; gap: 14px;
+    max-width: 320px; transition: box-shadow 0.2s ease;
+  }
+  .demo-card:hover { box-shadow: var(--shadow-card-hover); }
+  .demo-card .placeholder {
+    aspect-ratio: 16 / 10; border-radius: 12px;
+    background:
+      repeating-linear-gradient(45deg, #00000008 0 10px, transparent 10px 20px),
+      var(--erasmus-100);
+    display: grid; place-content: center;
+    font-family: "Ubuntu Mono", monospace; font-size: 12px;
+    color: var(--erasmus-700);
+  }
+  .demo-card h4 { margin: 0; font-size: 20px; font-weight: 700; }
+  .demo-card p { margin: 0; font-size: 14px; color: var(--vivirse-300); line-height: 1.5; }
+
+  /* Brand patterns */
+  .accent-word { color: var(--erasmus-accent); }
+  .pattern-lead {
+    font-size: 19px; line-height: 1.6; color: var(--vivirse-300);
+    max-width: 68ch; margin: 0 0 40px;
+  }
+  .pattern-lead strong { color: var(--vivirse-black); font-weight: 700; }
+
+  /* Signature card */
+  .wobbly {
+    background: var(--vivirse-white);
+    border: 2px solid var(--vivirse-black);
+    border-radius: 24px;
+    padding: 28px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .wobbly h4 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.3px; }
+  .wobbly p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--vivirse-500); flex: 1; }
+  .wobbly-more {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-weight: 700; font-size: 15px; color: var(--vivirse-black);
+    text-decoration: underline; text-decoration-thickness: 2px;
+    text-underline-offset: 4px; cursor: pointer;
+    background: none; border: 0; padding: 0; font-family: inherit;
+    width: fit-content;
+  }
+  .wobbly-more:hover { color: var(--erasmus-accent); }
+
+  .wobbly-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+  /* Hero pattern — accent word */
+  .hero-pattern {
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center;
+    background: var(--vivirse-white); border-radius: 20px;
+    border: 1px solid #00000010;
+    padding: 32px; margin-bottom: 32px;
+    box-shadow: var(--shadow-card-normal);
+  }
+  .hero-pattern-img {
+    aspect-ratio: 4 / 3; border-radius: 20px;
+    background:
+      linear-gradient(135deg, var(--erasmus-200), var(--erasmus-500) 60%, var(--erasmus-700));
+    display: grid; place-content: center;
+    color: #ffffff99; font-family: "Ubuntu Mono", monospace; font-size: 12px;
+  }
+  .hero-pattern h3 {
+    margin: 0 0 20px; font-size: 46px; line-height: 1.08;
+    font-weight: 700; letter-spacing: -1px;
+  }
+  .hero-pattern .body-copy {
+    margin: 0 0 28px; font-size: 17px; line-height: 1.55;
+    color: var(--vivirse-500); max-width: 40ch;
+  }
+  .hero-pattern .cta-wrap {
+    display: flex; align-items: center; gap: 16px;
+  }
+
+  .cta-black {
+    display: inline-flex; align-items: center;
+    background: var(--erasmus-primary); color: var(--vivirse-white);
+    font-weight: 500; font-size: 17px; line-height: 1;
+    padding: 18px 34px; border-radius: 999px;
+    border: 0; cursor: pointer;
+    box-shadow: var(--shadow-button-normal);
+    font-family: inherit;
+    transition: box-shadow 0.2s, transform 0.2s, background 0.2s;
+  }
+  .cta-black:hover { box-shadow: var(--shadow-button-hover); transform: translateY(-1px); background: var(--erasmus-700); }
+
+  /* Promo banner */
+  .promo-bg {
+    background: var(--erasmus-100);
+    border-radius: 24px; padding: 48px;
+    display: grid; place-items: center;
+  }
+  .promo-card {
+    background: var(--vivirse-white);
+    border: 2px solid var(--vivirse-black);
+    border-radius: 24px;
+    padding: 32px 40px 36px;
+    max-width: 560px; width: 100%;
+    position: relative;
+    text-align: center;
+  }
+  .promo-pill {
+    position: absolute; top: 28px; right: 28px;
+    background: var(--erasmus-200); color: var(--erasmus-900);
+    font-size: 13px; font-weight: 500; line-height: 1;
+    padding: 8px 14px; border-radius: 999px;
+  }
+  .promo-logo {
+    width: 72px; height: 72px; margin: 0 auto 12px;
+    border-radius: 50%;
+    background: var(--gradient-erasmus);
+    display: grid; place-content: center;
+    color: var(--vivirse-white); font-weight: 700; font-size: 13px;
+    letter-spacing: 1px;
+  }
+  .promo-card h3 { margin: 0 0 18px; font-size: 32px; font-weight: 700; letter-spacing: -0.5px; }
+  .promo-highlight {
+    background: var(--erasmus-100);
+    padding: 18px 20px; border-radius: 14px;
+    margin: 0 0 18px; text-align: left;
+  }
+  .promo-highlight .lead { margin: 0; font-size: 17px; line-height: 1.5; }
+  .promo-highlight .lead b { font-weight: 700; }
+  .promo-highlight .lead u { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .promo-highlight .note { margin: 10px 0 0; font-size: 13px; color: var(--vivirse-500); }
+  .promo-highlight .note b { color: var(--vivirse-black); font-weight: 700; }
+  .promo-card .example {
+    margin: 0 0 22px; font-size: 15px; line-height: 1.5; text-align: left;
+    color: var(--vivirse-500);
+  }
+  .promo-card .example b { color: var(--vivirse-black); font-weight: 700; }
+  .promo-footline {
+    margin: 12px 0 0; font-size: 13px; color: var(--vivirse-300);
+  }
+
+  /* Tabs underlined */
+  .tabs-underline {
+    display: flex; gap: 32px; border-bottom: 1px solid #00000014;
+    padding: 0 4px;
+  }
+  .tabs-underline button {
+    appearance: none; background: none; border: 0; cursor: pointer;
+    font-family: inherit; font-size: 17px; font-weight: 400;
+    color: var(--vivirse-300); padding: 14px 4px; line-height: 1.2;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+  }
+  .tabs-underline button.active {
+    color: var(--vivirse-black); font-weight: 700;
+    border-bottom-color: var(--erasmus-accent);
+  }
+  .tabs-underline button:hover { color: var(--vivirse-black); }
+
+
+
+  /* Voice & tone */
+  .voice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .voice-card {
+    background: var(--vivirse-white); border: 1px solid #00000012;
+    border-radius: 16px; padding: 24px 28px;
+  }
+  .voice-card h4 {
+    margin: 0 0 12px; font-size: 15px; font-weight: 700;
+    letter-spacing: 1.2px; text-transform: uppercase;
+  }
+  .voice-card.do h4 { color: var(--feedback-success-500); }
+  .voice-card.dont h4 { color: var(--feedback-error-500); }
+  .voice-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+  .voice-card li {
+    font-size: 16px; line-height: 1.5;
+    padding-left: 28px; position: relative;
+  }
+  .voice-card li::before {
+    position: absolute; left: 0; top: 1px;
+    font-weight: 700; font-size: 18px;
+  }
+  .voice-card.do li::before { content: "✓"; color: var(--feedback-success-500); }
+  .voice-card.dont li::before { content: "✕"; color: var(--feedback-error-500); }
+  .voice-card li .q { font-style: italic; color: var(--vivirse-500); }
+
+  .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 32px; }
+  .principle {
+    background: var(--vivirse-white); border: 1px solid #00000012;
+    border-radius: 16px; padding: 28px;
+  }
+  .principle .num {
+    font-family: "Ubuntu Mono", monospace; font-size: 12px;
+    color: var(--erasmus-accent); letter-spacing: 1.2px;
+    font-weight: 700; margin-bottom: 16px; display: block;
+  }
+  .principle h4 { margin: 0 0 10px; font-size: 22px; font-weight: 700; letter-spacing: -0.3px; }
+  .principle p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--vivirse-500); }
+
+  /* Footer */
+  .page-foot {
+    margin-top: 80px; padding-top: 32px;
+    border-top: 1px solid #00000012;
+    display: flex; justify-content: space-between;
+    font-family: "Ubuntu Mono", monospace; font-size: 12px;
+    color: var(--vivirse-300);
+  }
+
+  @media (max-width: 1100px) {
+    .app { grid-template-columns: 1fr; }
+    aside { position: relative; height: auto; border-right: 0; border-bottom: 1px solid #00000010; }
+    main { padding: 40px 32px 80px; }
+    .palette { grid-template-columns: 120px repeat(7, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside data-screen-label="Sidebar navigation">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div>
+        <div class="brand-name">Vivirse</div>
+        <div class="brand-sub">Erasmus · Design System</div>
+      </div>
+    </div>
+    <nav>
+      <div class="group">Fundamentos</div>
+      <a href="#foundations" class="active"><span>Introducción</span><span class="hash">01</span></a>
+      <a href="#brand"><span>Marca</span><span class="hash">02</span></a>
+      <a href="#color"><span>Color</span><span class="hash">03</span></a>
+      <a href="#gradients"><span>Gradientes</span><span class="hash">04</span></a>
+      <a href="#typography"><span>Tipografía</span><span class="hash">05</span></a>
+      <a href="#grid"><span>Grid</span><span class="hash">06</span></a>
+      <a href="#elevation"><span>Elevación</span><span class="hash">07</span></a>
+      <div class="group">Aplicación</div>
+      <a href="#components"><span>Componentes</span><span class="hash">08</span></a>
+      <a href="#patterns"><span>Patrones</span><span class="hash">09</span></a>
+      <a href="#voice"><span>Voz &amp; tono</span><span class="hash">10</span></a>
+
+    </nav>
+  </aside>
+
+  <main>
+    <!-- HERO -->
+    <section id="foundations" class="hero" data-screen-label="01 Hero">
+      <div class="hero-grid">
+        <div>
+          <h1>El sistema de diseño<br/>de Vivirse Erasmus.</h1>
+          <p>Design System institucional B2B — vocabulario visual estructurado para coordinadores Erasmus+, responsables VET e instituciones educativas. Un color estructural, un azul de acción, patrones de comunicación operativa coherentes en todos los puntos de contacto.</p>
+        </div>
+        <dl class="hero-meta">
+          <div class="row"><dt>Tipografía</dt><dd>Ubuntu + Mono</dd></div>
+          <div class="row"><dt>Paleta</dt><dd>Erasmus · 1 escala</dd></div>
+          <div class="row"><dt>Tokens</dt><dd>Figma · JSON</dd></div>
+          <div class="row"><dt>Última revisión</dt><dd>May 2026</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- BRAND / LOGOS -->
+    <section id="brand" data-screen-label="02 Brand">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">02 · Marca</p>
+          <h2>Logo Vivirse &amp; sub-marcas</h2>
+        </div>
+        <p>El logo Vivirse Erasmus es la marca institucional del programa. Se usa siempre en la versión horizontal sobre fondo claro o sobre el gradiente azul.</p>
+      </div>
+
+      <div class="brand-master">
+        <div class="brand-master-logo">
+          <img src="assets/vivirse-black.svg" alt="Vivirse" />
+        </div>
+        <div class="brand-master-info">
+          <h3>Logo Vivirse Erasmus — marca madre</h3>
+          <p>El wordmark horizontal es el logo principal del programa Erasmus. Se usa en headers, firmas, materiales institucionales y cualquier aplicación comunicacional sobre fondos claros o sobre el gradiente institucional azul.</p>
+          <div class="brand-rules">
+            <div><span class="k">Min size</span><span class="v">120px digital · 30mm impreso</span></div>
+            <div><span class="k">Espacio libre</span><span class="v">= altura de la letra V a cada lado</span></div>
+            <div><span class="k">Formatos</span><span class="v">SVG · PNG transparente · PDF</span></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="subhead">Sello · app icon · favicon</p>
+      <div class="iso-grid" style="grid-template-columns: repeat(3,1fr);">
+        <figure class="iso"><img src="assets/vivirse-favicon.svg" alt="Sello Vivirse" /><figcaption><strong>Vivirse</strong><span>negro · base</span></figcaption></figure>
+        <figure class="iso"><img src="assets/vivirse-erasmus-favicon.svg" alt="Sello Vivirse Erasmus" />
+          <figcaption><strong>Erasmus</strong><span>erasmus-accent · #1A62BB</span></figcaption>
+        </figure>
+        <figure class="iso" style="background:#b5cfe9">
+          <img src="assets/vivirse-favicon-alt.svg" alt="Sello Vivirse Erasmus" />
+          <figcaption><strong>Alternativo</strong><span>erasmus-primary · #1A3A6B</span></figcaption>
+        </figure>
+      </div>
+
+      <p class="subhead">Uso sobre fondos</p>
+      <div class="lockups">
+        <div class="lockup lockup-light">
+          <img src="assets/logos/vivirse-black.svg" alt="" />
+          <span class="lockup-tag">Sobre blanco — preferido</span>
+        </div>
+        <div class="lockup lockup-dark">
+          <img src="assets/logos/vivirse-black.svg" alt="" />
+          <span class="lockup-tag">Sobre negro — contraste máximo</span>
+        </div>
+        <div class="lockup lockup-gradient">
+          <img src="assets/logos/vivirse-black.svg" alt="" />
+          <span class="lockup-tag">Sobre gradiente</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLOR -->
+    <section id="color" data-screen-label="02 Color">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">02 · Color</p>
+          <h2>Paleta institucional</h2>
+        </div>
+        <p>Una única paleta azul institucional — siete escalones del 100 al 900 — más los colores de feedback del sistema.</p>
+      </div>
+
+      <p class="subhead">Neutros — Vivirse</p>
+      <div class="mono-row">
+        <div class="palette-label">
+          <div>
+            <div class="n">Vivirse</div>
+            <div class="d">Neutros base para fondos, texto y estructuras.</div>
+          </div>
+        </div>
+        <div class="swatch on-dark" style="background:#000">
+          <span class="step">black</span>
+          <span class="hex">#000000</span>
+        </div>
+        <div class="swatch on-light" style="background:#fff; border:1px solid #0000001a">
+          <span class="step">white</span>
+          <span class="hex">#FFFFFF</span>
+        </div>
+      </div>
+      <div class="palette" style="grid-template-columns: 180px repeat(4, 1fr) repeat(3, 0.6fr);">
+        <div class="palette-label">
+          <div><div class="n">Escala gris</div><div class="d">vivirse.100 — 500</div></div>
+        </div>
+        <div class="swatch on-light" style="background:#d2d2d2"><span class="step">100</span><span class="hex">#D2D2D2</span></div>
+        <div class="swatch on-light" style="background:#969696"><span class="step">200</span><span class="hex">#969696</span></div>
+        <div class="swatch on-dark" style="background:#595959"><span class="step">300</span><span class="hex">#595959</span></div>
+        <div class="swatch on-dark" style="background:#2e2e2e"><span class="step">500</span><span class="hex">#2E2E2E</span></div>
+        <div class="swatch empty"></div>
+        <div class="swatch empty"></div>
+        <div class="swatch empty"></div>
+      </div>
+
+      <p class="subhead">Institucional · Erasmus</p>
+      <div class="palette">
+        <div class="palette-label">
+          <div>
+            <div class="n">Erasmus</div>
+            <div class="d">Azul institucional. Primary estructural (#1A3A6B) y accent de acción (#1A62BB).</div>
+          </div>
+        </div>
+        <div class="swatch on-light" style="background:#dce8f7"><span class="step">100</span><span class="hex">#DCE8F7</span></div>
+        <div class="swatch on-light" style="background:#b5cfe9"><span class="step">200</span><span class="hex">#B5CFE9</span></div>
+        <div class="swatch on-dark" style="background:#7aa8d4"><span class="step">300</span><span class="hex">#7AA8D4</span></div>
+        <div class="swatch on-dark" style="background:#1A62BB"><span class="step">500</span><span class="hex">#1A62BB</span></div>
+        <div class="swatch on-dark" style="background:#1550a0"><span class="step">600</span><span class="hex">#1550A0</span></div>
+        <div class="swatch on-dark" style="background:#1A3A6B"><span class="step">700</span><span class="hex">#1A3A6B</span></div>
+        <div class="swatch on-dark" style="background:#0e2247"><span class="step">900</span><span class="hex">#0E2247</span></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;margin-bottom:8px;">
+        <div style="background:var(--erasmus-primary);border-radius:16px;padding:24px 28px;color:var(--vivirse-white);">
+          <div style="font-family:'Ubuntu Mono',monospace;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;opacity:.7;margin-bottom:10px;">Primary · Estructural</div>
+          <div style="font-size:28px;font-weight:700;letter-spacing:-0.5px;">#1A3A6B</div>
+          <div style="font-size:13px;opacity:.75;margin-top:6px;line-height:1.5;">Navegación, headers, fondos estructurales, elementos de marca no interactivos.</div>
+        </div>
+        <div style="background:var(--erasmus-accent);border-radius:16px;padding:24px 28px;color:var(--vivirse-white);">
+          <div style="font-family:'Ubuntu Mono',monospace;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;opacity:.7;margin-bottom:10px;">Accent · Acción</div>
+          <div style="font-size:28px;font-weight:700;letter-spacing:-0.5px;">#1A62BB</div>
+          <div style="font-size:13px;opacity:.75;margin-top:6px;line-height:1.5;">CTAs principales, enlaces, estados de foco e interacción.</div>
+        </div>
+      </div>
+
+      <p class="subhead">Feedback</p>
+      <div class="feedback-grid">
+        <div class="alert alert-success"><span class="dot"></span><div class="txt"><strong>Success · #26A340</strong><span>Confirmación, pago recibido, operación completa.</span></div></div>
+        <div class="alert alert-warning"><span class="dot"></span><div class="txt"><strong>Warning · #FFA724</strong><span>Atención requerida, datos incompletos, avisos.</span></div></div>
+        <div class="alert alert-error"><span class="dot"></span><div class="txt"><strong>Error · #D10B1B</strong><span>Fallo de validación, rechazo, acción destructiva.</span></div></div>
+      </div>
+    </section>
+
+    <!-- GRADIENTS -->
+    <section id="gradients" data-screen-label="03 Gradients">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">03 · Gradientes</p>
+          <h2>Gradientes estructurales</h2>
+        </div>
+        <p>El gradiente Erasmus refuerza la jerarquía institucional — de azul navy profundo (estructural) hacia el azul de acción. Uso restringido a headers, portadas y fondos de sección de alto peso.</p>
+      </div>
+
+      <div class="grad-grid">
+        <div class="grad-card">
+          <div class="grad-preview" style="background:var(--gradient-erasmus);"></div>
+          <div class="grad-body">
+            <div class="grad-name">Erasmus gradient · brand</div>
+            <div class="grad-meta">linear · 135° · #1A3A6B → #1A62BB</div>
+          </div>
+        </div>
+        <div class="grad-card compact">
+          <div class="grad-preview" style="background:var(--gradient-button);"></div>
+          <div class="grad-body">
+            <div class="grad-name">Button gradient</div>
+            <div class="grad-meta">radial · #2A5AA0 → #1A3A6B</div>
+          </div>
+        </div>
+        <div class="grad-card compact">
+          <div class="grad-preview" style="background:var(--gradient-erasmus-soft);"></div>
+          <div class="grad-body">
+            <div class="grad-name">Erasmus soft</div>
+            <div class="grad-meta">linear · 135° · accent → 300</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TYPOGRAPHY -->
+    <section id="typography" data-screen-label="04 Typography">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">04 · Tipografía</p>
+          <h2>Ubuntu + Ubuntu Mono</h2>
+        </div>
+        <p>Dos familias de la misma superfamilia. <strong>Ubuntu</strong> (300/400/500/700) para todo el contenido y UI. <strong>Ubuntu Mono</strong> (400/700) exclusivamente para etiquetas técnicas, tokens, metadatos y código. Tres escalas responsivas: desktop, tablet y móvil.</p>
+      </div>
+
+      <div class="device-tabs" role="tablist">
+        <button class="active" data-device="desktop">Desktop</button>
+        <button data-device="tablet">Tablet</button>
+        <button data-device="mobile">Mobile</button>
+      </div>
+
+      <div class="type-table" id="typeTable"></div>
+
+      <p class="subhead">Utilitarios · todos los dispositivos</p>
+      <div class="type-table">
+        <div class="type-tag">form text</div>
+        <div class="type-specimen t-form">Input · placeholder · 18 / 18</div>
+        <div class="type-meta">Ubuntu 400<br/>18 / 18 · 0</div>
+
+        <div class="type-tag">anotation</div>
+        <div class="type-specimen t-anno">Notas al pie, captions, metadatos — 13 / 20</div>
+        <div class="type-meta">Ubuntu 400<br/>13 / 20 · 0</div>
+      </div>
+
+      <p class="subhead">Ubuntu Mono · tipografía secundaria</p>
+      <div style="background:#fafafa;border:1px solid #00000010;border-radius:20px;padding:32px 36px;margin-bottom:24px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:28px;">
+          <div>
+            <div style="font-family:'Ubuntu Mono',monospace;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--vivirse-300);margin-bottom:12px;">Uso exclusivo</div>
+            <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;">
+              <li style="font-size:15px;color:var(--vivirse-500);display:flex;align-items:center;gap:10px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--erasmus-accent);flex-shrink:0;"></span>Etiquetas de sección y eyebrows (UPPERCASE)</li>
+              <li style="font-size:15px;color:var(--vivirse-500);display:flex;align-items:center;gap:10px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--erasmus-accent);flex-shrink:0;"></span>Tokens, variables y valores técnicos</li>
+              <li style="font-size:15px;color:var(--vivirse-500);display:flex;align-items:center;gap:10px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--erasmus-accent);flex-shrink:0;"></span>Metadatos de componente (tamaño, hex, peso)</li>
+              <li style="font-size:15px;color:var(--vivirse-500);display:flex;align-items:center;gap:10px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--erasmus-accent);flex-shrink:0;"></span>Fragmentos de código e IDs técnicos</li>
+              <li style="font-size:15px;color:var(--vivirse-500);display:flex;align-items:center;gap:10px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--erasmus-accent);flex-shrink:0;"></span>Numeración de pasos y hashes de nav</li>
+            </ul>
+          </div>
+          <div>
+            <div style="font-family:'Ubuntu Mono',monospace;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--vivirse-300);margin-bottom:12px;">No usar para</div>
+            <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;">
+              <li style="font-size:15px;color:var(--vivirse-300);display:flex;align-items:center;gap:10px;"><span style="width:6px;height:6px;border-radius:50%;background:#ccc;flex-shrink:0;"></span>Cuerpo de texto y párrafos</li>
+              <li style="font-size:15px;color:var(--vivirse-300);display:flex;align-items:center;gap:10px;"><span style="width:6px;height:6px;border-radius:50%;background:#ccc;flex-shrink:0;"></span>Titulares y headings</li>
+              <li style="font-size:15px;color:var(--vivirse-300);display:flex;align-items:center;gap:10px;"><span style="width:6px;height:6px;border-radius:50%;background:#ccc;flex-shrink:0;"></span>Botones y CTAs</li>
+              <li style="font-size:15px;color:var(--vivirse-300);display:flex;align-items:center;gap:10px;"><span style="width:6px;height:6px;border-radius:50%;background:#ccc;flex-shrink:0;"></span>Copy de navegación y menús</li>
+            </ul>
+          </div>
+        </div>
+        <div class="type-table">
+          <div class="type-tag">label / eyebrow</div>
+          <div style="font-family:'Ubuntu Mono',monospace;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--erasmus-accent);">ERASMUS · DESIGN SYSTEM</div>
+          <div class="type-meta">Mono 700<br/>12px · ls 2px · uppercase</div>
+
+          <div class="type-tag">token / valor</div>
+          <div style="font-family:'Ubuntu Mono',monospace;font-size:14px;color:var(--vivirse-black);">--erasmus-primary: #1A3A6B</div>
+          <div class="type-meta">Mono 400<br/>14px · normal</div>
+
+          <div class="type-tag">metadata</div>
+          <div style="font-family:'Ubuntu Mono',monospace;font-size:12px;color:var(--vivirse-300);">Ubuntu 700 · 58 / 70 · ls -1.5px</div>
+          <div class="type-meta">Mono 400<br/>12px · color 300</div>
+
+          <div class="type-tag">step / hash</div>
+          <div style="font-family:'Ubuntu Mono',monospace;font-size:16px;font-weight:700;color:var(--erasmus-accent);">04</div>
+          <div class="type-meta">Mono 700<br/>16px · accent</div>
+
+          <div class="type-tag">inline code</div>
+          <div style="font-family:'Ubuntu Mono',monospace;font-size:15px;background:var(--erasmus-100);display:inline-block;padding:2px 8px;border-radius:6px;color:var(--erasmus-700);">var(--font-family-mono)</div>
+          <div class="type-meta">Mono 400<br/>15px · erasmus-100 bg</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRID -->
+    <section id="grid" data-screen-label="05 Grid">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">05 · Grid</p>
+          <h2>Layout responsivo</h2>
+        </div>
+        <p>Cuatro breakpoints con número de columnas, gutter y margen lateral definidos.</p>
+      </div>
+
+      <div class="grid-stack">
+        <div class="grid-card">
+          <div class="gtitle"><span class="gname">Small</span><span class="gbp">≤ 767px</span></div>
+          <div class="grid-viz"><div class="col"></div><div class="col"></div><div class="col"></div><div class="col"></div></div>
+          <div class="grid-specs"><span><strong>4</strong> cols</span><span><strong>24</strong> gutter</span><span><strong>24</strong> offset</span></div>
+        </div>
+        <div class="grid-card">
+          <div class="gtitle"><span class="gname">Medium</span><span class="gbp">768 – 1023px</span></div>
+          <div class="grid-viz"><div class="col"></div><div class="col"></div><div class="col"></div><div class="col"></div><div class="col"></div><div class="col"></div><div class="col"></div><div class="col"></div></div>
+          <div class="grid-specs"><span><strong>8</strong> cols</span><span><strong>24</strong> gutter</span><span><strong>32</strong> offset</span></div>
+        </div>
+        <div class="grid-card">
+          <div class="gtitle"><span class="gname">Large</span><span class="gbp">1024 – 1439px</span></div>
+          <div class="grid-viz" id="gridLg"></div>
+          <div class="grid-specs"><span><strong>12</strong> cols</span><span><strong>32</strong> gutter</span><span><strong>48</strong> offset</span></div>
+        </div>
+        <div class="grid-card">
+          <div class="gtitle"><span class="gname">Extra Large</span><span class="gbp">≥ 1440px</span></div>
+          <div class="grid-viz" id="gridXl"></div>
+          <div class="grid-specs"><span><strong>12</strong> cols</span><span><strong>32</strong> gutter</span><span><strong>80</strong> section</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ELEVATION -->
+    <section id="elevation" data-screen-label="06 Elevation">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">06 · Elevación</p>
+          <h2>Sombras y presión</h2>
+        </div>
+        <p>Tres niveles — botón, card y pressed — cada uno en estado normal y hover.</p>
+      </div>
+
+      <div class="fx-bg">
+        <div class="fx-grid">
+          <div class="fx" style="box-shadow: var(--shadow-button-normal);">
+            <span class="t">Button · normal</span>
+            <span class="s">3-layer drop shadow</span>
+          </div>
+          <div class="fx" style="box-shadow: var(--shadow-button-hover);">
+            <span class="t">Button · hover</span>
+            <span class="s">Elevated, radius 16</span>
+          </div>
+          <div class="fx" style="box-shadow: var(--shadow-pressed);">
+            <span class="t">Pressed · inset</span>
+            <span class="s">Inner shadow</span>
+          </div>
+          <div class="fx" style="box-shadow: var(--shadow-card-normal);">
+            <span class="t">Card · normal</span>
+            <span class="s">Default elevation</span>
+          </div>
+          <div class="fx" style="box-shadow: var(--shadow-card-hover);">
+            <span class="t">Card · hover</span>
+            <span class="s">Lifted surface</span>
+          </div>
+          <div class="fx" style="background: var(--erasmus-primary); color: var(--vivirse-white); box-shadow: none;">
+            <span class="t">Flat · 0dp</span>
+            <span class="s" style="color: var(--erasmus-300);">Sin elevación</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPONENTS -->
+    <section id="components" data-screen-label="07 Components">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">07 · Componentes</p>
+          <h2>Biblioteca de componentes</h2>
+        </div>
+        <p>Los átomos más usados, compuestos sobre los tokens del sistema. Referencia de uso — no modificar fuera del sistema.</p>
+      </div>
+
+      <div class="comp-row">
+        <div class="comp-label"><strong>Buttons</strong>radius 999 · shadow button</div>
+        <div class="comp-demo">
+          <button class="btn btn-primary">Solicitar propuesta</button>
+          <button class="btn btn-erasmus">Iniciar proceso</button>
+          <button class="btn btn-gradient">Ver documentación</button>
+          <button class="btn btn-outline">Contactar</button>
+          <button class="btn btn-ghost">Ver más</button>
+        </div>
+      </div>
+
+      <div class="comp-row">
+        <div class="comp-label"><strong>Sizes</strong>sm · md · lg</div>
+        <div class="comp-demo">
+          <button class="btn btn-primary btn-sm">Small</button>
+          <button class="btn btn-primary">Medium</button>
+          <button class="btn btn-primary btn-lg">Large</button>
+        </div>
+      </div>
+
+      <div class="comp-row">
+        <div class="comp-label"><strong>Badges</strong>programa · estado</div>
+        <div class="comp-demo">
+          <span class="badge badge-erasmus"><span class="dot"></span>KA1 Movilidad</span>
+          <span class="badge badge-erasmus"><span class="dot"></span>KA2 Asociación</span>
+          <span class="badge badge-erasmus-dark"><span class="dot"></span>En curso</span>
+          <span class="badge badge-erasmus-dark"><span class="dot"></span>Cerrado</span>
+        </div>
+      </div>
+
+      <div class="comp-row">
+        <div class="comp-label"><strong>Inputs</strong>form text · 18/18</div>
+        <div class="comp-demo">
+          <div class="form-field">
+            <label>Email</label>
+            <input class="input" placeholder="coordinador@institucion.es" />
+          </div>
+          <div class="form-field">
+            <label>Contraseña</label>
+            <input class="input error" type="password" value="12345" />
+          </div>
+        </div>
+      </div>
+
+      <div class="comp-row">
+        <div class="comp-label"><strong>Card</strong>shadow.card · radius 20</div>
+        <div class="comp-demo">
+          <div class="demo-card">
+            <div class="placeholder">imagen institucional · 16:10</div>
+            <h4>Movilidad VET · Erasmus+</h4>
+            <p>Gestión integral de movilidades KA1: documentación, seguimiento de participantes e informes de impacto para el organismo emisor.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="badge badge-erasmus"><span class="dot"></span>Erasmus+</span>
+              <button class="btn btn-erasmus btn-sm">Ver más</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PATTERNS -->
+    <section id="patterns" data-screen-label="09 Patterns">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">09 · Patrones de comunicación</p>
+          <h2>Patrones de comunicación</h2>
+        </div>
+        <p>Componentes de comunicación recurrentes del sistema. Aplicarlos con consistencia garantiza coherencia institucional en todos los puntos de contacto del coordinador.</p>
+      </div>
+
+      <p class="pattern-lead">
+        El sistema visual de Vivirse Erasmus opera con <strong>cinco patrones estructurales</strong>: un término clave acentuado en azul dentro de los titulares, el CTA institucional en píldora, las cards de servicio con borde negro, las tabs subrayadas en azul y el bloque de propuesta estructurado.
+      </p>
+
+      <p class="subhead">01 · Titular con palabra acentuada</p>
+      <div class="hero-pattern">
+        <div class="hero-pattern-img" style="background:linear-gradient(135deg,var(--erasmus-200),var(--erasmus-500) 60%,var(--erasmus-700));">imagen institucional · 4:3</div>
+        <div>
+          <h3>Coordinación <span class="accent-word">Erasmus+</span> sin fricción</h3>
+          <p class="body-copy">Vivirse Erasmus gestiona la carga operativa del programa: documentación, seguimiento de participantes y resolución de incidencias — para que los coordinadores puedan centrarse en la calidad académica.</p>
+          <div class="cta-wrap">
+            <button class="cta-black">Solicitar propuesta</button>
+          </div>
+        </div>
+      </div>
+      <p class="type-meta" style="margin: 0 0 32px; font-family: 'Ubuntu Mono', monospace; font-size: 12px; color: var(--vivirse-300);">
+        regla · una sola palabra en <b style="color:var(--erasmus-accent)">erasmus.accent</b> dentro del titular — el programa, el verbo-clave o el beneficio. Nunca más de una por título.
+      </p>
+
+      <p class="subhead">02 · CTA institucional</p>
+      <div class="comp-row">
+        <div class="comp-label"><strong>cta-black</strong>bg: erasmus.primary<br/>radius: 999</div>
+        <div class="comp-demo" style="gap: 28px;">
+          <button class="cta-black">Solicitar propuesta</button>
+          <button class="cta-black">Iniciar proceso</button>
+          <button class="cta-black" style="padding: 14px 26px; font-size: 15px;">Ver detalles</button>
+        </div>
+      </div>
+
+      <p class="subhead">03 · Tarjetas de servicio</p>
+      <div class="wobbly-grid">
+        <div class="wobbly">
+          <h4>Gestión documental</h4>
+          <p>Coordinamos la recogida, verificación y custodia de toda la documentación exigida por la convocatoria: acuerdos de aprendizaje, cartas de aceptación e informes finales.</p>
+          <button class="wobbly-more">Ver detalle →</button>
+        </div>
+        <div class="wobbly">
+          <h4>Seguimiento de participantes</h4>
+          <p>Monitorización continua de cada movilidad activa: check-ins periódicos, alertas de incidencia y trazabilidad completa para el organismo emisor.</p>
+          <button class="wobbly-more">Ver detalle →</button>
+        </div>
+        <div class="wobbly">
+          <h4>Protocolo de incidencias</h4>
+          <p>Procedimiento estructurado de respuesta ante imprevistos: línea directa 24 h, escalado a entidad emisora y registro documentado de cada caso.</p>
+          <button class="wobbly-more">Ver detalle →</button>
+        </div>
+        <div class="wobbly">
+          <h4>Informes de movilidad</h4>
+          <p>Entrega de informes de impacto, métricas de ejecución y evidencias auditables alineadas con los requisitos de justificación de la Agencia Nacional.</p>
+          <button class="wobbly-more">Ver detalle →</button>
+        </div>
+      </div>
+      <p class="type-meta" style="margin: 16px 0 32px; font-family: 'Ubuntu Mono', monospace; font-size: 12px; color: var(--vivirse-300);">
+        radius: <b style="color:var(--vivirse-black)">24px</b> — border 2px vivirse.black
+      </p>
+
+      <p class="subhead">04 · Tabs subrayadas</p>
+      <div class="tabs-underline" role="tablist">
+        <button class="active">Flujo de proceso</button>
+        <button>Documentación</button>
+        <button>Responsabilidades</button>
+        <button>Plazos y fechas</button>
+        <button>Informes</button>
+      </div>
+      <p class="type-meta" style="margin: 12px 0 32px; font-family: 'Ubuntu Mono', monospace; font-size: 12px; color: var(--vivirse-300);">
+        activo · peso 700 + border-bottom 3px erasmus.accent — inactivo · peso 400, color vivirse.300
+      </p>
+
+      <p class="subhead">06 · Bloque de propuesta institucional</p>
+      <div class="promo-bg">
+        <div class="promo-card">
+          <span class="promo-pill">KA1 · Convocatoria 2026–27</span>
+          <div class="promo-logo" style="font-size:11px;letter-spacing:0.5px;">VE</div>
+          <h3>Servicio de gestión Erasmus+</h3>
+          <div class="promo-highlight">
+            <p class="lead">Vivirse Erasmus asume la <b>carga operativa completa</b> del programa: documentación, seguimiento, alojamiento y resolución de incidencias bajo SLA definido.</p>
+            <p class="note"><b>Incluye:</b> Gestor de cuenta dedicado, acceso al panel de coordinador y entrega de informes de justificación listos para la Agencia Nacional.</p>
+          </div>
+          <p class="example"><b>Ejemplo de alcance:</b> 40 movilidades KA1 VET, 6–12 meses, con cobertura en 8 países europeos y reporting trimestral.</p>
+          <button class="cta-black">Solicitar propuesta</button>
+          <p class="promo-footline">Sin coste hasta validación de alcance y destinos</p>
+        </div>
+      </div>
+      <p class="type-meta" style="margin: 16px 0 32px; font-family: 'Ubuntu Mono', monospace; font-size: 12px; color: var(--vivirse-300);">
+        capa exterior · erasmus.100 — card interior con badge pill en erasmus.200 y bloque destacado en erasmus.100
+      </p>
+
+    </section>
+
+    <!-- VOICE & TONE -->
+    <section id="voice" data-screen-label="10 Voice">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">10 · Voz y tono</p>
+          <h2>Cómo escribe Vivirse Erasmus</h2>
+        </div>
+        <p>Institucional, preciso, orientado al coordinador. Voz de socio operativo con dominio del marco regulatorio Erasmus+.</p>
+      </div>
+
+      <div class="principles">
+        <div class="principle">
+          <span class="num">01 · PRECISIÓN</span>
+          <h4>Datos, no aspiraciones</h4>
+          <p>Cada afirmación lleva un dato concreto: plazos, volúmenes, SLAs, porcentajes. &laquo;Gestionamos 40 movilidades&raquo;, nunca &laquo;una experiencia única&raquo;.</p>
+        </div>
+        <div class="principle">
+          <span class="num">02 · AUTORIDAD</span>
+          <h4>Peso institucional</h4>
+          <p>El tono es el de un socio técnico con dominio del marco regulatorio Erasmus+: Agencia Nacional, KA1/KA2, acuerdos de aprendizaje, justificación de impacto.</p>
+        </div>
+        <div class="principle">
+          <span class="num">03 · CONFIANZA</span>
+          <h4>Evidencia sobre promesa</h4>
+          <p>Testimonios de coordinadores, métricas de ejecución y casos documentados sustituyen a los adjetivos. El producto se demuestra, no se proclama.</p>
+        </div>
+      </div>
+
+      <div class="voice-grid">
+        <div class="voice-card do">
+          <h4>✓ Así sí</h4>
+          <ul>
+            <li><span class="q">&laquo;El coordinador tiene acceso en tiempo real a todos los documentos de la convocatoria.&raquo;</span> — concreto, operativo.</li>
+            <li><span class="q">&laquo;Reducimos la carga administrativa un 60 % en el primer ciclo.&raquo;</span> — datos verificables.</li>
+            <li><span class="q">&laquo;Vivirse Erasmus actúa como extensión del equipo de movilidad de su institución.&raquo;</span> — posicionamiento B2B claro.</li>
+            <li><span class="q">&laquo;Protocolo de incidencias con respuesta en menos de 2 horas.&raquo;</span> — SLA explícito.</li>
+            <li><b>Negrita</b> sobre cifras, plazos y términos técnicos clave dentro del párrafo.</li>
+          </ul>
+        </div>
+        <div class="voice-card dont">
+          <h4>✕ Así no</h4>
+          <ul>
+            <li><span class="q">&laquo;¡Tu aventura Erasmus empieza aquí!&raquo;</span> — lenguaje estudiantil, fuera de contexto.</li>
+            <li><span class="q">&laquo;Somos tu familia en el extranjero.&raquo;</span> — metáfora de viaje, no aplica a coordinadores.</li>
+            <li><span class="q">&laquo;Una experiencia única e irrepetible.&raquo;</span> — aspiracional sin sustancia operativa.</li>
+            <li>Emojis, exclamaciones y registros informales en comunicaciones institucionales.</li>
+            <li>Superlativos sin respaldo (&laquo;el mejor&raquo;, &laquo;líder&raquo;, &laquo;pionero&raquo;) sin dato que los sostenga.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+
+
+    <div class="page-foot">
+      <span>Vivirse Erasmus · Design System</span>
+      <span>Ubuntu 400/500/700 · tokens.json</span>
+    </div>
+  </main>
+</div>
+
+<script>
+  // ---- Palettes (Erasmus — single scale, rendered statically above) ----
+  // Market palette array removed; Erasmus institutional colors shown in HTML.
+
+  // ---- Grid vizzes ----
+  const gridLg = document.getElementById("gridLg");
+  const gridXl = document.getElementById("gridXl");
+  for (let i = 0; i < 12; i++) {
+    const c1 = document.createElement("div"); c1.className = "col"; gridLg.appendChild(c1);
+    const c2 = document.createElement("div"); c2.className = "col"; gridXl.appendChild(c2);
+  }
+
+  // ---- Typography table ----
+  const typeData = {
+    desktop: [
+      ["h1.hero",     "Gestión Erasmus+ sin fricción",          "Ubuntu 700 · 80 / 92 · -1.5", "t-h1hero"],
+      ["h1 — h2.hero","Coordinación institucional Erasmus+",    "Ubuntu 700 · 58 / 70 · -1.5", "t-h1h2"],
+      ["h2",          "Protocolo de movilidad 2026–27",         "Ubuntu 700 · 46 / 58 · -1",   "t-h2"],
+      ["h3",          "Documentación y seguimiento",            "Ubuntu 700 · 37 / 46 · 0",    "t-h3"],
+      ["h4 · featured","Informe de impacto KA1",                "Ubuntu 700 · 30 / 36 · -1",   "t-h4"],
+      ["h5",          "Responsabilidades del coordinador",      "Ubuntu 500 · 30 / 40 · 0",    "t-h5"],
+      ["h6",          "Plazos de justificación",                "Ubuntu 700 · 24 / 32 · 0",    "t-h6"],
+      ["quote intro", "“Redujimos la carga documental un 60 %”", "Ubuntu 500 · 24 / 36 · 0", "t-quote"],
+      ["body",        "Vivirse Erasmus gestiona la documentación, el seguimiento de participantes y la resolución de incidencias.", "Ubuntu 400 · 19 / 32", "t-body"],
+      ["header",      "Proceso · Documentación · Informes",     "Ubuntu 400 · 20 / 26",        "t-header"],
+      ["footer h3",   "Contacto institucional",                 "Ubuntu 700 · 22 / 28",        "t-footerh3"],
+      ["footer",      "© 2026 Vivirse Erasmus · Todos los derechos reservados", "Ubuntu 400 · 17 / 25", "t-footer"],
+    ],
+    tablet: [
+      ["h1", "Gestión Erasmus+ sin fricción",     "Ubuntu 700 · 50 / 60 · -1", "t-h1h2"],
+      ["h2", "Protocolo de movilidad 2026–27",    "Ubuntu 700 · 41 / 49 · -1", "t-h2"],
+      ["h3", "Documentación y seguimiento",       "Ubuntu 700 · 33 / 41 · -1", "t-h3"],
+    ],
+    mobile: [
+      ["h1", "Gestión Erasmus+",                  "Ubuntu 700 · 40 / 48 · -1", "t-h1h2"],
+      ["h2", "Protocolo de movilidad",            "Ubuntu 700 · 34 / 41 · -1", "t-h2"],
+      ["h3", "Documentación",                     "Ubuntu 700 · 29 / 36 · 0",  "t-h3"],
+      ["h4", "Informe KA1",                       "Ubuntu 700 · 25 / 31 · 0",  "t-h4"],
+      ["h5", "Responsabilidades",                 "Ubuntu 500 · 25 / 31 · 0",  "t-h5"],
+      ["h6", "Plazos",                            "Ubuntu 700 · 21 / 28 · 0",  "t-h6"],
+      ["quote intro", "“Carga documental −60 %”", "Ubuntu 500 · 21 / 32", "t-quote"],
+      ["body",   "Seguimiento de participantes y resolución de incidencias.", "Ubuntu 400 · 18 / 26", "t-body"],
+      ["header", "Proceso · Informes",            "Ubuntu 400 · 16 / 16",       "t-header"],
+      ["footer", "© 2026 Vivirse Erasmus",        "Ubuntu 400 · 15 / 23",       "t-footer"],
+    ]
+  };
+  const typeTable = document.getElementById("typeTable");
+  function renderType(device) {
+    typeTable.innerHTML = typeData[device].map(([tag, text, meta, cls]) => `
+      <div class="type-tag">${tag}</div>
+      <div class="type-specimen ${cls}">${text}</div>
+      <div class="type-meta">${meta.replaceAll(" · ", "<br/>· ")}</div>
+    `).join("");
+  }
+  renderType("desktop");
+  document.querySelectorAll(".device-tabs button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".device-tabs button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderType(btn.dataset.device);
+    });
+  });
+
+  // ---- Nav active state on scroll ----
+  const navLinks = document.querySelectorAll("nav a");
+  const sections = [...document.querySelectorAll("section[id]")];
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const id = e.target.id;
+        navLinks.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "#" + id));
+      }
+    });
+  }, { rootMargin: "-40% 0px -50% 0px" });
+  sections.forEach(s => io.observe(s));
+
+
+
+</script>
+</body>
+</html>

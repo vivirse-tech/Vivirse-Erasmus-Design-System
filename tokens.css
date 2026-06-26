@@ -1,0 +1,118 @@
+/* ==========================================================================
+   Vivirse Erasmus — Design Tokens
+   ========================================================================== */
+
+:root {
+  /* ---- Neutrals (compartidos con Vivirse) ---- */
+  --vivirse-white: #ffffff;
+  --vivirse-black: #000000;
+  --vivirse-100: #d2d2d2;
+  --vivirse-200: #969696;
+  --vivirse-300: #595959;
+  --vivirse-500: #2e2e2e;
+
+  /* ---- Erasmus · Azul institucional ---- */
+  --erasmus-primary: #1A3A6B;   /* structural: nav, headers, brand */
+  --erasmus-accent:  #1A62BB;   /* action: CTAs, links, focus      */
+  --erasmus-100: #dce8f7;
+  --erasmus-200: #b5cfe9;
+  --erasmus-300: #7aa8d4;
+  --erasmus-500: #1A62BB;       /* = accent */
+  --erasmus-600: #1550a0;
+  --erasmus-700: #1A3A6B;       /* = primary */
+  --erasmus-900: #0e2247;
+
+  /* ---- Feedback ---- */
+  --feedback-success-100: #c9e8cf;
+  --feedback-success-500: #26a340;
+  --feedback-warning-100: #ffe9c8;
+  --feedback-warning-500: #ffa724;
+  --feedback-error-100: #f4c2c6;
+  --feedback-error-500: #d10b1b;
+
+  /* ---- Gradients ---- */
+  --gradient-vivirse: linear-gradient(
+    126.15deg,
+    #ff3e3e 0%,
+    #ff692e 10%,
+    #ffa733 19%,
+    #f9ca21 29%,
+    #9fcc48 41%,
+    #33d58a 52%,
+    #50b2ff 65%,
+    #5783ff 76%,
+    #7b84ff 88%,
+    #d774e2 100%
+  );
+  --gradient-erasmus: linear-gradient(135deg, #1A3A6B 0%, #1A62BB 100%);
+  --gradient-erasmus-soft: linear-gradient(135deg, #1A62BB 0%, #7aa8d4 100%);
+
+  /* ---- Typography ---- */
+  --font-family: "Ubuntu", system-ui, -apple-system, sans-serif;
+  --font-family-mono: "Ubuntu Mono", "Courier New", monospace;
+
+  --fs-h1-hero: 80px;
+  --lh-h1-hero: 92px;
+  --fs-h1-h2-hero: 58px;
+  --lh-h1-h2-hero: 70px;
+  --fs-h2: 46px;
+  --lh-h2: 58px;
+  --fs-h3: 37px;
+  --lh-h3: 46px;
+  --fs-h4: 30px;
+  --lh-h4: 36px;
+  --fs-h5: 30px;
+  --lh-h5: 40px;
+  --fs-h6: 24px;
+  --lh-h6: 32px;
+  --fs-quote-intro: 24px;
+  --lh-quote-intro: 36px;
+  --fs-body: 19px;
+  --lh-body: 32px;
+  --fs-footer-h3: 22px;
+  --lh-footer-h3: 28px;
+  --fs-header: 20px;
+  --lh-header: 26px;
+  --fs-footer: 17px;
+  --lh-footer: 25px;
+  --fs-anotation: 13px;
+  --lh-anotation: 20px;
+  --fs-form-text: 18px;
+  --lh-form-text: 18px;
+
+  /* ---- Shadows ---- */
+  --shadow-card-normal:
+    0 2px 8px -1px #0000001f,
+    0 2px 4px 0 #00000024,
+    0 1px 1px 0 #00000033;
+  --shadow-card-hover:
+    0 6px 16px -2px #0000001f,
+    0 5px 8px -1px #00000024,
+    0 3px 5px 0 #00000033;
+  --shadow-button-normal:
+    0 1px 8px 0 #0000001f,
+    0 3px 4px 0 #00000024,
+    0 3px 3px -2px #00000033;
+  --shadow-button-hover:
+    0 4px 16px 1px #0000001f,
+    0 10px 12px 0 #00000024,
+    0 6px 6px -3px #00000033;
+  --shadow-pressed:
+    inset 0 0 16px 1px #0000001f,
+    inset 0 0 12px 0 #00000024,
+    inset 0 0 6px -3px #00000033;
+
+  /* ---- Grids ---- */
+  --grid-sm-cols: 4;
+  --grid-sm-gutter: 24px;
+  --grid-sm-offset: 24px;
+  --grid-md-cols: 8;
+  --grid-md-gutter: 24px;
+  --grid-md-offset: 32px;
+  --grid-lg-cols: 12;
+  --grid-lg-gutter: 32px;
+  --grid-lg-offset: 48px;
+  --grid-xl-cols: 12;
+  --grid-xl-gutter: 32px;
+  --grid-xl-section: 80px;
+}
